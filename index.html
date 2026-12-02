@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="assets/logo-skillet.png" />
+    <title>Kountry Sheek Kuisines — Seasoned Soul Food, Oxford NC</title>
+    <meta name="description" content="Kountry Sheek Kuisines — Chef Fayecha's soul food trailer in Oxford, North Carolina. Seasoned soul food with a Southern unique flare. Closed for winter, back in spring." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Pinyon+Script&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        /* Logo sheet palette — 01 / The Skillet */
+        --burgundy: #8c1711;
+        --burgundy-deep: #5c0e0a;
+        --cream-gold: #f3dbad;
+        --ivory: #f8e6ce;
+        --brown: #3d2012;
+        --cream: #f8e6ce;
+        --paper: #fffbf1;
+        --ink: #3d2012;
+        --ink-soft: #6e4b32;
+        --gold: #f3dbad;
+        --gold-soft: #f3dbad;
+        --gold-deep: #a87b1e;
+        --line: #e7cf9f;
+        --card-shadow: 0 10px 30px rgba(61, 32, 18, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --cream: #241207;
+          --paper: #3d2012;
+          --ink: #faeed8;
+          --ink-soft: #e3c9a0;
+          --burgundy: #e0655a;
+          --burgundy-deep: #57100b;
+          --gold: #f3dbad;
+          --gold-soft: #7a5c22;
+          --gold-deep: #d9a94f;
+          --line: #5f3d22;
+          --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        text-align: center;
+        overflow-x: hidden;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--burgundy); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- fixed side tabs ---------- */
+      .tab-order, .tab-top {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 44px;
+        min-height: 150px;
+        padding: 16px 8px;
+        border: none;
+        cursor: pointer;
+        font-family: "Public Sans", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        writing-mode: vertical-rl;
+        box-shadow: 0 6px 18px rgba(43, 26, 18, 0.28);
+      }
+      .tab-order {
+        left: 0;
+        background: #8c1711;
+        color: #faeed8;
+        border-radius: 0 12px 12px 0;
+      }
+      .tab-top {
+        right: 0;
+        background: var(--gold);
+        color: #3d2012;
+        border-radius: 12px 0 0 12px;
+      }
+      .tab-order .arr, .tab-top .arr {
+        writing-mode: horizontal-tb;
+        font-size: 15px;
+        line-height: 1;
+      }
+      .tab-order:active, .tab-top:active { filter: brightness(1.12); }
+
+      /* ---------- top bar / nav mark ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 56px;
+        background: var(--ivory);
+        border-bottom: 1px solid var(--line);
+      }
+      @media (prefers-color-scheme: dark) {
+        .topbar { background: #2a1408; }
+      }
+      .topbar .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+        font-family: "Playfair Display", serif;
+        font-weight: 800;
+        font-size: 15.5px;
+        text-align: center;
+        line-height: 1.2;
+      }
+      .topbar .brand img {
+        height: 44px;
+        width: auto;
+      }
+      .topbar-links { display: flex; gap: 18px; }
+      .topbar-links a {
+        color: var(--burgundy);
+        font-weight: 700;
+        font-size: 14.5px;
+        text-decoration: none;
+      }
+      @media (max-width: 560px) {
+        .topbar { padding: 8px 52px; }
+        .topbar .brand span { display: none; }
+        .topbar-links { gap: 14px; }
+      }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+      }
+
+      /* ---------- hero ---------- */
+      /* The logo file itself has a transparent background (its cream panel
+         was keyed out of the image), so it sits directly on the page with
+         no box edge, border, shadow, or white strip in either mode. */
+      .hero {
+        background: var(--ivory);
+        color: var(--ink);
+        padding: 40px 20px 0;
+        overflow: hidden;
+        text-align: center;
+      }
+      @media (prefers-color-scheme: dark) {
+        .hero { color: #3d2012; }
+        .hero .tagline { color: #8c1711; }
+        /* The transparent logo's dark brown artwork needs its cream behind
+           it on the dark nav bar and footer, so it stays readable there.
+           The hero keeps its cream ground in both modes and needs none. */
+        .topbar .brand img {
+          background: var(--ivory);
+          border-radius: 6px;
+          padding: 3px 6px;
+        }
+        footer .foot-logo {
+          background: var(--ivory);
+          border-radius: 14px;
+          padding: 18px 22px;
+        }
+      }
+      .hero-logo {
+        width: min(540px, 100%);
+        margin: 0 auto;
+      }
+      .hero .tagline {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: clamp(17px, 3.6vw, 21px);
+        margin: 20px auto 0;
+        max-width: 560px;
+        color: var(--burgundy);
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 22px;
+        padding: 9px 18px;
+        border: 1px solid rgba(250, 238, 216, 0.4);
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #faeed8;
+        background: #8c1711;
+      }
+      .status-dot {
+        width: 9px; height: 9px; border-radius: 50%;
+        background: var(--cream-gold);
+        box-shadow: 0 0 0 4px rgba(243, 219, 173, 0.25);
+      }
+      .hero-photo {
+        margin: 34px auto 0;
+        max-width: 880px;
+        border-radius: 18px 18px 0 0;
+        overflow: hidden;
+        box-shadow: 0 -6px 44px rgba(0,0,0,0.35);
+        cursor: zoom-in;
+      }
+      .hero-photo img { width: 100%; height: auto; }
+      .hero-caption {
+        background: #5c0e0a;
+        color: #f3dbad;
+        font-size: 13.5px;
+        padding: 10px 16px 14px;
+        margin: 0 auto;
+        max-width: 880px;
+      }
+
+      /* ---------- sections ---------- */
+      section { padding: 64px 0 8px; text-align: center; }
+      .count-band, .menu-board, .terms, .order-band, footer { text-align: center; }
+      .menu-list li, .hero-caption { text-align: center; }
+      .kicker {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--burgundy);
+        margin: 0 0 10px;
+      }
+      h2 {
+        font-family: "Playfair Display", serif;
+        font-weight: 800;
+        font-size: clamp(30px, 6.4vw, 44px);
+        line-height: 1.15;
+        margin: 0 auto 14px;
+        max-width: 720px;
+        color: var(--ink);
+      }
+      h2 .accent { color: var(--burgundy); font-style: italic; }
+      .lede { max-width: 620px; margin: 0 auto; color: var(--ink-soft); }
+      .rule {
+        width: 74px; height: 3px; border-radius: 2px;
+        background: var(--burgundy);
+        margin: 20px auto 0;
+      }
+
+      /* ---------- countdown ---------- */
+      .count-band {
+        margin-top: 40px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--card-shadow);
+        padding: 34px 22px 30px;
+      }
+      .count-grid {
+        display: flex;
+        justify-content: center;
+        gap: clamp(10px, 3.5vw, 26px);
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+      .count-cell {
+        min-width: 76px;
+        padding: 14px 10px 10px;
+        border-radius: 12px;
+        background: var(--cream);
+        border: 1px solid var(--line);
+      }
+      .count-num {
+        font-family: "Playfair Display", serif;
+        font-weight: 800;
+        font-size: 40px;
+        line-height: 1;
+        color: var(--burgundy);
+        font-variant-numeric: tabular-nums;
+      }
+      .count-lab {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-top: 7px;
+      }
+      .count-note { margin: 22px auto 0; max-width: 520px; color: var(--ink-soft); font-size: 15.5px; }
+
+      /* ---------- dish cards ---------- */
+      .dish-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 22px;
+        margin-top: 38px;
+      }
+      .dish {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        text-align: center;
+      }
+      .dish img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; cursor: zoom-in; }
+      .dish-body { padding: 18px 18px 20px; }
+      .dish h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 21px;
+        margin: 0 0 6px;
+        color: var(--ink);
+      }
+      .dish p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+      .dish .price {
+        display: inline-block;
+        margin-top: 12px;
+        font-weight: 700;
+        color: var(--burgundy);
+        background: var(--cream);
+        border: 1px solid var(--gold-soft);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 14.5px;
+      }
+      .dish .flag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--burgundy);
+        margin-bottom: 6px;
+      }
+
+      /* ---------- menu board ---------- */
+      .menu-board {
+        margin-top: 38px;
+        background: #3d2012;
+        color: #faeed8;
+        border-radius: 18px;
+        padding: 38px 26px 34px;
+        box-shadow: var(--card-shadow);
+      }
+      .menu-board h3 {
+        font-family: "Pinyon Script", cursive;
+        font-weight: 400;
+        font-size: 42px;
+        margin: 0 0 4px;
+        color: var(--cream-gold);
+      }
+      .menu-board .board-sub { color: #e9d9b8; font-size: 15px; margin: 0 auto 26px; max-width: 480px; }
+      .menu-list {
+        list-style: none;
+        margin: 0 auto;
+        padding: 0;
+        max-width: 560px;
+        columns: 1;
+      }
+      @media (min-width: 640px) { .menu-list { columns: 2; column-gap: 44px; } }
+      .menu-list li {
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        padding: 9px 4px;
+        border-bottom: 1px dashed rgba(232, 213, 168, 0.35);
+        break-inside: avoid;
+      }
+      .menu-list li span {
+        display: block;
+        font-family: "Public Sans", sans-serif;
+        font-size: 13.5px;
+        color: #d9c69c;
+        margin-top: 2px;
+      }
+      .board-note { margin: 26px auto 0; font-size: 15px; color: #f3e3c2; max-width: 520px; }
+      .board-note strong { color: var(--cream-gold); }
+
+      /* ---------- story ---------- */
+      .story-photo {
+        margin: 38px auto 0;
+        max-width: 620px;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        cursor: zoom-in;
+      }
+      .story-photo img { width: 100%; height: auto; }
+      .big-word {
+        font-family: "Playfair Display", serif;
+        font-weight: 800;
+        letter-spacing: 0.24em;
+        text-indent: 0.24em;
+        font-size: clamp(30px, 8vw, 58px);
+        color: var(--burgundy);
+        margin: 40px 0 6px;
+        opacity: 0.92;
+      }
+      .story-copy { max-width: 600px; margin: 14px auto 0; color: var(--ink-soft); }
+      .story-copy strong { color: var(--ink); }
+
+      /* ---------- season / terms ---------- */
+      .season-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 22px;
+        margin-top: 38px;
+        text-align: center;
+      }
+      .season-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 28px 22px 24px;
+        box-shadow: var(--card-shadow);
+      }
+      .season-card .season-name {
+        font-family: "Playfair Display", serif;
+        font-weight: 800;
+        font-size: 22px;
+        margin: 0 0 4px;
+      }
+      .season-card .season-when { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--burgundy); margin: 0 0 12px; }
+      .season-card p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+      .season-card.open { border-top: 5px solid var(--burgundy); }
+      .season-card.closed { border-top: 5px solid var(--gold-deep); }
+      .terms {
+        margin-top: 26px;
+        background: var(--cream);
+        border: 1px dashed var(--gold-deep);
+        border-radius: 16px;
+        padding: 26px 24px;
+      }
+      .terms .terms-price {
+        font-family: "Playfair Display", serif;
+        font-weight: 800;
+        font-size: 34px;
+        color: var(--burgundy);
+        margin: 0;
+      }
+      .terms p { max-width: 560px; margin: 10px auto 0; color: var(--ink-soft); font-size: 15.5px; }
+
+      /* ---------- order / contact ---------- */
+      .order-band {
+        margin-top: 44px;
+        background: linear-gradient(180deg, #8c1711, #5c0e0a);
+        color: #faeed8;
+        border-radius: 18px;
+        padding: 42px 24px 40px;
+        box-shadow: var(--card-shadow);
+      }
+      .order-band h3 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(26px, 5.6vw, 36px);
+        margin: 0 auto 10px;
+        max-width: 560px;
+      }
+      .order-band p { max-width: 540px; margin: 0 auto; color: #f0dcba; }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 16.5px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+      }
+      .btn-gold { background: var(--gold); color: #3d2012; }
+      .btn-ghost { background: transparent; color: #faeed8; border: 2px solid rgba(250, 238, 216, 0.7); }
+      .btn:active { filter: brightness(1.1); }
+      .social-row { margin-top: 26px; font-size: 15px; color: #f0dcba; }
+      .social-row a { color: var(--cream-gold); font-weight: 700; }
+
+      footer {
+        padding: 52px 20px 90px;
+        color: var(--ink-soft);
+        font-size: 14.5px;
+      }
+      footer .foot-logo {
+        width: min(300px, 82%);
+        margin: 0 auto 14px;
+      }
+      footer p { margin: 4px auto; max-width: 480px; text-align: center; }
+
+      /* ---------- lightbox ---------- */
+      .lightbox {
+        position: fixed; inset: 0; z-index: 100;
+        background: rgba(20, 8, 12, 0.94);
+        display: none;
+        align-items: center; justify-content: center;
+        padding: 18px;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img { max-width: 100%; max-height: 86vh; border-radius: 10px; }
+      .lightbox button {
+        position: absolute; top: 14px; right: 14px;
+        width: 48px; height: 48px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(253, 243, 227, 0.16);
+        color: #fdf3e3;
+        font-size: 24px;
+        cursor: pointer;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body id="top">
+
+    <a class="tab-order" href="#order">Order Now <span class="arr">&#8595;</span></a>
+    <a class="tab-top" href="#top">Back to Top <span class="arr">&#8593;</span></a>
+
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="#top">
+        <img src="assets/logo-skillet.png" alt="" />
+        <span>Kountry Sheek Kuisines</span>
+      </a>
+      <div class="topbar-links">
+        <a href="#menu">Menu</a>
+        <a href="#story">Meet the Chef</a>
+        <a href="#order">Order</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1 class="sr-only">Kountry Sheek Kuisines</h1>
+      <img class="hero-logo" src="assets/logo-skillet.png" alt="The Kountry Sheek Kuisines skillet logo — a cast iron skillet with a red curl of steam rising over the name" />
+      <p class="tagline">&ldquo;Seasoned Soul Food With a Southern Unique Flare&rdquo;</p>
+      <div class="status-pill"><span class="status-dot"></span> Closed for the winter &mdash; back in spring</div>
+      <figure style="margin:0;">
+        <div class="hero-photo" data-view>
+          <img src="assets/trailer-catering.jpg" alt="The Kountry Sheek Kuisines trailer at a catered outdoor dinner, with 'We Cater' painted on the side" />
+        </div>
+        <figcaption class="hero-caption">Her trailer at a catered dinner &mdash; &ldquo;We Cater&rdquo; painted on the side for everybody to see. Oxford, North Carolina.</figcaption>
+      </figure>
+    </header>
+
+    <main class="wrap">
+
+      <!-- Countdown -->
+      <section aria-labelledby="count-h">
+        <p class="kicker">The Season Switch</p>
+        <h2 id="count-h">The kitchen is resting. <span class="accent">Spring is coming.</span></h2>
+        <p class="lede">Chef Fayecha runs mid spring through fall, then she shuts the trailer down for the cold &mdash; her words: &ldquo;It&rsquo;s cold and I&rsquo;m not doing it.&rdquo; This page stays up all winter, counting down to opening day.</p>
+        <div class="count-band">
+          <p style="margin:0; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; font-size:13px; color:var(--burgundy);">Counting down to the first day of spring &mdash; March 20, 2027</p>
+          <div class="count-grid" role="timer" aria-label="Countdown to spring reopening">
+            <div class="count-cell"><div class="count-num" id="cd-days">&ndash;</div><div class="count-lab">Days</div></div>
+            <div class="count-cell"><div class="count-num" id="cd-hours">&ndash;</div><div class="count-lab">Hours</div></div>
+            <div class="count-cell"><div class="count-num" id="cd-mins">&ndash;</div><div class="count-lab">Minutes</div></div>
+            <div class="count-cell"><div class="count-num" id="cd-secs">&ndash;</div><div class="count-lab">Seconds</div></div>
+          </div>
+          <p class="count-note">When the countdown runs out, this page flips with her season: orders open, event dates open, and the window is up. Until then, spring catering dates can still be claimed by phone below.</p>
+        </div>
+      </section>
+
+      <!-- Signature plates -->
+      <section aria-labelledby="plates-h">
+        <p class="kicker">From Her Window</p>
+        <h2 id="plates-h">The plates people <span class="accent">line up for</span></h2>
+        <p class="lede">This is the real line at her window in downtown Oxford, under the City of Oxford water tower &mdash; and these are the dishes they&rsquo;re standing in it for.</p>
+        <div class="story-photo" data-view style="margin-top:30px;">
+          <img src="assets/trailer-line.jpg" alt="Customers lined up at the Kountry Sheek Kuisines trailer in downtown Oxford, NC, with the City of Oxford water tower behind them" loading="lazy" />
+        </div>
+        <div class="dish-grid">
+          <article class="dish">
+            <img src="assets/dish-ribs.webp" alt="A heaped plate of deep fried ribs, golden and crispy, with seasoned fries and a cup of dipping sauce" data-view loading="lazy" />
+            <div class="dish-body">
+              <span class="flag">The Signature</span>
+              <h3>Deep Fried Ribs</h3>
+              <p>Seasoned, breaded, and fried crisp &mdash; the plate her name travels on.</p>
+              <span class="price">$15 &middot; Make it a combo $20</span>
+            </div>
+          </article>
+          <article class="dish">
+            <img src="assets/dish-porkchop.webp" alt="A thick golden fried pork chop sandwich with lettuce and tomato on a toasted bun, pickles on the side" data-view loading="lazy" />
+            <div class="dish-body">
+              <span class="flag">Handheld</span>
+              <h3>Pork Chop Sandwich</h3>
+              <p>A fried pork chop bigger than the bun, dressed and ready to go.</p>
+            </div>
+          </article>
+          <article class="dish">
+            <img src="assets/dish-fish.webp" alt="A crispy fried fish sandwich with tartar sauce and shredded lettuce, fries and a lemon wedge beside it" data-view loading="lazy" />
+            <div class="dish-body">
+              <span class="flag">Handheld</span>
+              <h3>Fish Sandwich</h3>
+              <p>Golden fried fish on a roll with fries &mdash; a Friday that shows up any day she&rsquo;s open.</p>
+            </div>
+          </article>
+          <article class="dish">
+            <img src="assets/dish-rolls.webp" alt="A pan of homemade cinnamon rolls dripping with icing next to a tall glass of fresh lemonade" data-view loading="lazy" />
+            <div class="dish-body">
+              <span class="flag">Sweet Finish</span>
+              <h3>Cinnamon Rolls &amp; Lemonade</h3>
+              <p>Warm rolls under the icing and a cold glass of lemonade to wash it all down.</p>
+            </div>
+          </article>
+        </div>
+        <p style="max-width:560px; margin:26px auto 0; font-size:14px; color:var(--ink-soft);">The trailer and line photos are Fayecha&rsquo;s own. The plate pictures are recreations of her dishes, made for this page &mdash; her own food photos take their place when the season opens.</p>
+      </section>
+
+      <!-- Menu board -->
+      <section id="menu" aria-labelledby="menu-h">
+        <p class="kicker">The Board</p>
+        <h2 id="menu-h">Everything on <span class="accent">the menu</span></h2>
+        <div class="menu-board">
+          <h3>Come Dine With Me</h3>
+          <p class="board-sub">From Chef Fayecha&rsquo;s own menu board, the way she posts it when the trailer opens.</p>
+          <ul class="menu-list">
+            <li>Deep Fried Ribs <span>$15 &middot; combo $20</span></li>
+            <li>Kountry Cheese Steaks</li>
+            <li>Pork Chop Sandwich</li>
+            <li>Fish Sandwich</li>
+            <li>Chicken Sandwich</li>
+            <li>Deep Fried Cauliflower</li>
+            <li>Cheeseburgers</li>
+            <li>Hot Dogs</li>
+            <li>Sides &amp; Desserts</li>
+            <li>Cinnamon Rolls</li>
+            <li>Fresh Lemonade</li>
+          </ul>
+          <p class="board-note">Everything on the board runs <strong>$5&ndash;$20</strong>, and combos come with <strong>fries and a drink</strong>. The full board goes back up at the window on opening day.</p>
+        </div>
+      </section>
+
+      <!-- Story -->
+      <section id="story" aria-labelledby="story-h">
+        <p class="kicker">Meet the Chef</p>
+        <h2 id="story-h">Chef Fayecha, <span class="accent">in her own words</span></h2>
+        <div class="story-photo" data-view>
+          <img src="assets/fayecha-festival.jpg" alt="Chef Fayecha smiling beside her trailer, standing next to the cartoon of herself painted on its side" loading="lazy" />
+        </div>
+        <p class="big-word">BLESSED</p>
+        <p class="story-copy">&ldquo;<strong>Blessed to Serve Amazing People</strong>&rdquo; &mdash; that&rsquo;s the line Chef Fayecha Smith cooks by. North Carolina born, she built Kountry Sheek Kuisines into the trailer Oxford lines up for: soul food seasoned the way she was raised on it, served with a flare that&rsquo;s hers alone.</p>
+        <p class="story-copy">Her cartoon self is painted right on the trailer &mdash; aqua dress, white cowboy boots, a plate in her hand. When you see her, you&rsquo;ve found the right window.</p>
+      </section>
+
+      <!-- Season & terms -->
+      <section aria-labelledby="season-h">
+        <p class="kicker">How This Page Works</p>
+        <h2 id="season-h">One page, <span class="accent">two seasons</span></h2>
+        <p class="lede">Fayecha&rsquo;s trailer opens and closes with the weather, so her website does the same thing.</p>
+        <div class="season-grid">
+          <div class="season-card open">
+            <p class="season-name">Open Season</p>
+            <p class="season-when">Mid Spring &ndash; Fall</p>
+            <p>The page takes orders and event bookings, posts where the trailer will be, and keeps the menu current.</p>
+          </div>
+          <div class="season-card closed">
+            <p class="season-name">Winter Rest</p>
+            <p class="season-when">Where We Are Now</p>
+            <p>The trailer is closed, the countdown runs, and her name stays up where her customers can find it &mdash; ready for opening day.</p>
+          </div>
+        </div>
+        <div class="terms">
+          <p class="terms-price">$50 a month</p>
+          <p>That&rsquo;s the whole arrangement while the season is open: hosting, the website name, and a weekly check of every link and update, handled. For the months she&rsquo;s closed, payments pause &mdash; the site and her name stay live the whole time.</p>
+        </div>
+      </section>
+
+      <!-- Order / catering -->
+      <section id="order" aria-labelledby="order-h">
+        <div class="order-band">
+          <h3 id="order-h">We cater &mdash; and spring dates go first</h3>
+          <p>The trailer may be resting, but the calendar isn&rsquo;t. Claim a spring or summer date for your event now, or just call and talk it over with Fayecha.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="tel:+19194821276">Call 919-482-1276</a>
+            <a class="btn btn-ghost" href="tel:+19196919456">Call 919-691-9456</a>
+          </div>
+          <p class="social-row">Follow the trailer: <a href="https://www.instagram.com/kountrysheekkuisine" target="_blank" rel="noopener">Instagram</a> &middot; Facebook &mdash; @KountrySheekKuisine, the name painted on her trailer</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <img class="foot-logo" src="assets/logo-skillet.png" alt="The Kountry Sheek Kuisines skillet logo" loading="lazy" />
+      <p>Seasoned Soul Food With a Southern Unique Flare &middot; Oxford, North Carolina</p>
+      <p>Open mid spring through fall &middot; Closed for winter &middot; We cater</p>
+      <p><a href="tel:+19194821276">919-482-1276</a> &middot; <a href="tel:+19196919456">919-691-9456</a></p>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer">
+      <button id="lb-close" aria-label="Close photo">&times;</button>
+      <img id="lb-img" alt="" />
+    </div>
+
+    <script>
+      // Live countdown to the first day of spring: Saturday, March 20, 2027 (ET).
+      (function () {
+        var target = new Date('2027-03-20T00:00:00-04:00').getTime();
+        var d = document.getElementById('cd-days'),
+            h = document.getElementById('cd-hours'),
+            m = document.getElementById('cd-mins'),
+            s = document.getElementById('cd-secs');
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function tick() {
+          var diff = target - Date.now();
+          if (diff <= 0) {
+            d.textContent = '0'; h.textContent = '00'; m.textContent = '00'; s.textContent = '00';
+            return;
+          }
+          var days = Math.floor(diff / 86400000),
+              hrs = Math.floor(diff % 86400000 / 3600000),
+              min = Math.floor(diff % 3600000 / 60000),
+              sec = Math.floor(diff % 60000 / 1000);
+          d.textContent = days;
+          h.textContent = pad(hrs);
+          m.textContent = pad(min);
+          s.textContent = pad(sec);
+        }
+        tick();
+        setInterval(tick, 1000);
+      })();
+
+      // Full-screen photo viewer.
+      (function () {
+        var lb = document.getElementById('lightbox'),
+            img = document.getElementById('lb-img'),
+            close = document.getElementById('lb-close');
+        document.querySelectorAll('[data-view]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var src = el.tagName === 'IMG' ? el.src : el.querySelector('img').src;
+            var alt = el.tagName === 'IMG' ? el.alt : el.querySelector('img').alt;
+            img.src = src; img.alt = alt;
+            lb.classList.add('open');
+          });
+        });
+        function hide() { lb.classList.remove('open'); img.removeAttribute('src'); }
+        close.addEventListener('click', hide);
+        lb.addEventListener('click', function (e) { if (e.target === lb) hide(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+      })();
+    </script>
+  </body>
+</html>
